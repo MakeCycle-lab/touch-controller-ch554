@@ -36,7 +36,7 @@ To implement a universal CH554 touch controller, you must flash the official WCH
 
 #### 1. Preparation
 * **Software**: Download and install the **WCHISPStudio** flashing tool and its required drivers.
-* **Main Firmware**: Locate `HID_TP_GT_V100.hex` inside the **touch-controller-ch554-3rd.rar** (available in the Downloads section below).
+* **Main Firmware**: Locate `HID_TP_GT_V100.hex` inside the **touch-controller-ch554-VER251224.rar** (available in the Downloads section below).
 * **EEPROM Data**: Locate the specific `.bin` or `.hex` EEPROM file within the **target device's RAR package** (Note: Some devices may not require a separate EEPROM file).
 
 #### 2. Flashing Procedure
@@ -54,9 +54,9 @@ To implement a universal CH554 touch controller, you must flash the official WCH
 
 ## 📥 Project Downloads
 
-Click the link below to download the firmware and production files for the CH554 controller:
+Production files for **VER251224**:
 
-[Download touch-controller-ch554-3rd-v1.0.rar (RAR)](https://github.com/MakeCycle-lab/touch-controllers/releases/download/v1.0/touch-controller-ch554-v1.0.rar)
+[Download touch-controller-ch554 VER251224 (RAR)](https://github.com/MakeCycle-lab/touch-controllers/releases/download/VER251224/touch-controller-ch554-VER251224.rar)
 
 ---
 
