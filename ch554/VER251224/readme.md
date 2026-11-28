@@ -1,4 +1,6 @@
-# touch-controller-ch554: USB Touch Controller
+# touch-controller-ch554 — VER251224
+
+PCB release date: 251224.
 
 ![touch-controller-ch554 overview](./i2c-00-touch-controller-ch554-3rd-01.jpg)
 
