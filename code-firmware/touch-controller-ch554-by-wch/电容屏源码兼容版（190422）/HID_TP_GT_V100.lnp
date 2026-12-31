@@ -1,0 +1,11 @@
+"Debug.obj",
+"IIC.obj",
+"MAIN.obj",
+"GT911.obj",
+"FT6236.obj",
+"CYPRESS.obj",
+"ILI2511.obj",
+"FLASH_IC.obj",
+".\DEVICE.LIB" 
+TO "HID_TP_GT_V100" 
+PRINT(".\list\HID_TP_GT_V100.m51") RAMSIZE(256) 
