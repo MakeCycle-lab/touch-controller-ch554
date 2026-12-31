@@ -1,0 +1,291 @@
+C51 COMPILER V9.51   ILI2511                                                               09/24/2020 13:45:17 PAGE 1   
+
+
+C51 COMPILER V9.51, COMPILATION OF MODULE ILI2511
+OBJECT MODULE PLACED IN ILI2511.OBJ
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE ILI2511.C LARGE OPTIMIZE(8,SPEED) BROWSE PRINT(.\list\ILI2511.lst) TABS(
+                    -2)
+
+line level    source
+
+   1          /********************************** (C) COPYRIGHT *******************************
+   2          * File Name          : ILI2511.C
+   3          * Author             : GJ
+   4          * Version            : V1.00
+   5          * Date               : 2018-9-25 
+   6          * Description        : µçÈÝ´¥ÃþIC´¥ÃþICÇý¶¯
+   7          *******************************************************************************/
+   8          
+   9          #include "ILI2511.H"
+  10          
+  11          #ifdef USE_ILI_DEVICE 
+              
+              /*******************************************************************************
+              * Function Name  : ILI_WR_Reg
+              * Description    : ÏòILIÐ´ÈëÒ»´ÎÊý¾Ý
+              * Input          : reg:ÆðÊ¼¼Ä´æÆ÷µØÖ·
+                                 buf:Êý¾Ý»º»º´æÇø
+                                 len:Ð´Êý¾Ý³¤¶È
+              * Output         : None
+              * Return         : 0,³É¹¦;1,Ê§°Ü.
+              *******************************************************************************/
+              static UINT8 ILI_WR_Reg(UINT8 reg,UINT8 *buf,UINT8 len)
+              {
+                UINT8 i;
+                UINT8 ret=0;
+                IIC_Start();
+                IIC_Send_Byte(ILI_CMD_WR);    //·¢ËÍÐ´ÃüÁî   
+                IIC_Wait_Ack();
+                IIC_Send_Byte(reg);             //·¢ËÍ8Î»µØÖ·
+                IIC_Wait_Ack();
+              
+                for(i=0;i<len;i++)
+                {
+                    IIC_Send_Byte(buf[i]);    //·¢Êý¾Ý
+                  ret=IIC_Wait_Ack();
+                  if(ret)break;  
+                }
+                  IIC_Stop();         //²úÉúÒ»¸öÍ£Ö¹Ìõ¼þ      
+                return ret; 
+              }
+              
+              /*******************************************************************************
+              * Function Name  : ILI_RD_Reg
+              * Description    : ´ÓILI¶Á³öÒ»´ÎÊý¾Ý
+              * Input          : reg:ÆðÊ¼¼Ä´æÆ÷µØÖ·
+                                 buf:Êý¾Ý»º»º´æÇø
+                                 len:¶ÁÊý¾Ý³¤¶È       
+              * Output         : None
+              * Return         : None
+              *******************************************************************************/
+              static void ILI_RD_Reg(UINT8 reg,UINT8 *buf,UINT8 len)
+              {
+                UINT8 i; 
+                IIC_Start();  
+C51 COMPILER V9.51   ILI2511                                                               09/24/2020 13:45:17 PAGE 2   
+
+                IIC_Send_Byte(ILI_CMD_WR);            /* ·¢ËÍÐ´ÃüÁî */
+                IIC_Wait_Ack(); 
+                IIC_Send_Byte(reg);                   /* ·¢ËÍ8Î»µØÖ· */
+                IIC_Wait_Ack(); 
+                IIC_Stop();                   /* ²úÉúÒ»¸öÍ£Ö¹Ìõ¼þ */  
+                
+                IIC_Start();
+              //  mDelayuS(20);
+                IIC_Send_Byte(ILI_CMD_RD);            /* ·¢ËÍ¶ÁÃüÁî */
+                IIC_Wait_Ack(); 
+                for(i=0;i<len;i++) 
+                {
+                    buf[i]=IIC_Read_Byte(i==(len-1)?0:1);     /* ·¢Êý¾Ý */
+                }
+                  IIC_Stop();                   /* ²úÉúÒ»¸öÍ£Ö¹Ìõ¼þ */
+              }
+              /*******************************************************************************
+              * Function Name  : ILI_RD_Reg_Continue
+              * Description    : ´ÓILIÔÙ´Î½Ó×Å¶Á£¬ÊÊÓ¦ÓÚ³¬¹ý6µãµÄÇé¿ö
+              * Input          : reg:ÆðÊ¼¼Ä´æÆ÷µØÖ·
+                                 buf:Êý¾Ý»º»º´æÇø
+                                 len:¶ÁÊý¾Ý³¤¶È       
+              * Output         : None
+              * Return         : None
+              *******************************************************************************/
+              static void ILI_RD_Reg_Continue(UINT8 *buf,UINT8 len)
+              {
+                UINT8 i; 
+                IIC_Start();
+              //  mDelayuS(20);
+                IIC_Send_Byte(ILI_CMD_RD);            /* ·¢ËÍ¶ÁÃüÁî */
+                IIC_Wait_Ack(); 
+                for(i=0;i<len;i++) 
+                {
+                    buf[i]=IIC_Read_Byte(i==(len-1)?0:1);     /* ·¢Êý¾Ý */
+                } 
+                  IIC_Stop();                   /* ²úÉúÒ»¸öÍ£Ö¹Ìõ¼þ */  
+              }
+              /*******************************************************************************
+              * Function Name  : ILI_Check_Ver
+              * Description    : ¼ì²éÐ­Òé°æ±¾
+              * Input          : None
+              * Output         : None
+              * Return         : ·µ»Ø°æ±¾ºÅ£¨02H»ò03H£©
+              *******************************************************************************/
+              UINT8 ILI_Check_Ver(void)
+              {
+                UINT8 ver;
+                ILI_RD_Reg(ILTK_GET_VER,&ver,1);
+                return ver;
+              }
+              /*******************************************************************************
+              * Function Name  : ILI_GetPanelInfo
+              * Description    : Ê¹ÓÃÃüÁîÂë´Ó¿ØÖÆÆ÷¶ÁÈ¡X¡¢Y·Ö±æÂÊ¡£
+              * Input          : None
+              * Output         : None
+              * Return         : None
+              *******************************************************************************/
+              void ILI_GetPanelInfo(void)
+              {
+                ILI_RD_Reg(ILTK_GET_DEV,&ShareBuf[0],4);
+                CTP_Info.x_max_pos = ((UINT16)ShareBuf[1]<<8) + ShareBuf[0];
+C51 COMPILER V9.51   ILI2511                                                               09/24/2020 13:45:17 PAGE 3   
+
+                CTP_Info.y_max_pos = ((UINT16)ShareBuf[3]<<8) + ShareBuf[2];
+              }
+              /*******************************************************************************
+              * Function Name  : ILI_Init
+              * Description    : ´¥Ãþ°å³õÊ¼»¯,×Ô¶¯»ñÈ¡·Ö±æÂÊ
+              * Input          : None
+              * Output         : None
+              * Return         : IC VERSION
+              *******************************************************************************/
+              void ILI_Init(void)
+              {
+              #if DE_PRINTF
+                printf("ili2511 init\n");
+              #endif
+                I2c_Init();
+                /* ¸´Î»Ð¾Æ¬ */
+                P1_MOD_OC &= ~BIT6;                                       //±ØÐëÍÆÍìÊä³ö
+                P1_DIR_PU |= BIT6;
+                CTP_RST(0);
+                CTP_INT(0);
+                mDelayuS(10);
+                CTP_INT(1);
+                mDelayuS(100);
+                CTP_RST(1);
+                mDelaymS(200);
+              
+                ShareBuf[0] = ILI_Check_Ver();                           /* ´úÂëÐèÒª¶Ô°æ±¾02ºÍ03µ¥¶À´¦Àí£¬Ä¿Ç°Ö»Ä¬ÈÏ´¦Àí03°
+             -æ±¾ */
+              #if DE_PRINTF
+                printf("ver:%02x\n",(UINT16)ShareBuf[0]);
+              #endif
+              
+                ILI_GetPanelInfo();
+                Get_Config_Info();
+                CTP_Info.X_Resolution = 4096 /(float)CTP_Info.x_max_pos;
+                CTP_Info.Y_Resolution = 4096 /(float)CTP_Info.y_max_pos;  
+              #if DE_PRINTF
+                printf("cpt x:%d y:%d\n",CTP_Info.x_max_pos,CTP_Info.y_max_pos);
+                printf("ratio: %f %f\n",CTP_Info.X_Resolution,CTP_Info.Y_Resolution);
+              #endif
+              }
+              /*******************************************************************************
+              * Function Name  : ILI_Touch_Check
+              * Description    : °´¼ü¼ì²âÓëÉÏ´«
+              * Input          : None
+              * Output         : None
+              * Return         : None
+              *******************************************************************************/
+              UINT8 ILI_Touch_Check( void )
+              {
+                if( CTP_Info.IRQ_Flag == 1 )
+                {
+                  if( ILI_Scan() == 1 )
+                  {
+                    Absolute_Up_Pack( &TP, CTP_Info.Press_Flag );
+                  }
+                  
+                  CTP_Info.IRQ_Flag = 0;    
+                  EX0 = 1;
+                }
+                return 0;
+              }
+C51 COMPILER V9.51   ILI2511                                                               09/24/2020 13:45:17 PAGE 4   
+
+              
+              
+              /*******************************************************************************
+              * Function Name  : ILI_Scan
+              * Description    : É¨Ãè´¥ÃþÆÁ(²ÉÓÃ²éÑ¯·½Ê½)
+              * Input          : None
+              * Output         : None
+              * Return         : 0,´¥ÆÁÎÞ´¥Ãþ;1,´¥ÆÁÓÐ´¥Ãþ
+              *******************************************************************************/
+              UINT8 ILI_Scan( void )
+              {
+                UINT16 id ;                                                //µ±Ç°Õâ´ÎIDÎ»Óò
+                UINT8 i;
+                UINT8 point_num;
+                
+                ILI_RD_Reg(ILTK_GET_TH,&ShareBuf[0],31);
+                if(ShareBuf[0]==2)
+                {
+                  ILI_RD_Reg_Continue(&ShareBuf[31],20);
+                  point_num = 10;
+                }
+                else
+                {
+                  point_num = 6;
+                } 
+                id = 0;
+              //  printf("point:%d\n",(UINT16)point_num);
+                if(point_num > MAX_POINT)   point_num = MAX_POINT;
+              
+                for( i = 0; i != point_num; i++ )
+                {
+              #if 0
+                  printf("#%d:",(UINT16)i);
+                  printf("%02x ",(UINT16)ShareBuf[i*5+1]);
+                  printf("%02x ",(UINT16)ShareBuf[i*5+2]);
+                  printf("%02x ",(UINT16)ShareBuf[i*5+3]);
+                  printf("%02x ",(UINT16)ShareBuf[i*5+4]);
+                  printf("%02x ",(UINT16)ShareBuf[i*5+5]);
+                  printf("\n");   
+              #endif
+                  if(ShareBuf[i*5+1]&0x80)                        //°´ÏÂ
+                  {
+                    id |= (1<<i);
+                    TP[i].Tip_Switch = 1;
+                    TP[i].Contact_Identifier = i;
+                    TP[i].Resolution_Multi = 0x0030;
+                    if( CTP_Info.x_y_swap == 1 )
+                    {
+                      TP[i].Y_pos = ( (((UINT16)(ShareBuf[i*5+1]&0X3F)<<8))+ShareBuf[i*5+2] ) * CTP_Info.X_Resolution;
+                      TP[i].X_pos = ( ((UINT16)ShareBuf[i*5+3]<<8)+ShareBuf[i*5+4] ) * CTP_Info.Y_Resolution;
+                    }
+                    else
+                    {
+                      TP[i].X_pos = ( (((UINT16)(ShareBuf[i*5+1]&0X3F)<<8))+ShareBuf[i*5+2] ) * CTP_Info.X_Resolution;
+                      TP[i].Y_pos = ( ((UINT16)ShareBuf[i*5+3]<<8)+ShareBuf[i*5+4] ) * CTP_Info.Y_Resolution;             
+                    }
+                    if ( CTP_Info.x_mirror == 1 )
+                    {
+                      TP[i].X_pos = 4096 - TP[i].X_pos;
+                    }
+                    
+                    if ( CTP_Info.y_mirror == 1 )
+C51 COMPILER V9.51   ILI2511                                                               09/24/2020 13:45:17 PAGE 5   
+
+                    {
+                      TP[i].Y_pos = 4096 - TP[i].Y_pos;
+                    }
+                  }
+                }
+                //¸ù¾ÝidÏàÓ¦Î»Îª0£¬ÇåÁãTP[].Tip_Switch
+                for(i=0;i!=MAX_POINT;i++)
+                {
+                  if((id & (1<<i)) == 0)
+                  {
+                    TP[i].Tip_Switch = 0;     
+                  }
+                }
+                CTP_Info.Press_Flag = id;                                //°´ÏÂ±êÖ¾Î»Óò
+              
+                return 1;
+              }
+              
+              #endif
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   ----    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

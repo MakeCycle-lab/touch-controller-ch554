@@ -1,0 +1,160 @@
+C51 COMPILER V9.51   MAIN                                                                  09/24/2020 13:45:14 PAGE 1   
+
+
+C51 COMPILER V9.51, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN MAIN.OBJ
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE MAIN.C LARGE OPTIMIZE(8,SPEED) BROWSE PRINT(.\list\MAIN.lst) TABS(2)
+
+line level    source
+
+   1          /********************************** (C) COPYRIGHT *******************************
+   2          * File Name          : MAIN.C
+   3          * Author             : GJ
+   4          * Version            : V2.00
+   5          * Date               : 2018-7-10
+   6          * Description        : ÓÃCH554£¬Ä£ÄâMulti TouchÉè±¸ÊµÏÖ¶àÖ¸´¥¿Ø¹¦ÄÜ
+   7          *******************************************************************************/
+   8          
+   9          #include "GT911.H"
+  10          #include "FT6236.H"
+  11          #include "CYPRESS.H"
+  12          #include "ILI2511.H"
+  13          #include "DEBUG.H"
+  14          #include "DEVICE.H"
+  15          #include "CONFIG.H"
+  16          
+  17          
+  18          /* Éè±¸½á¹¹ÌåÐÅÏ¢¶¨Òå */
+  19          POINTER TP[ 10 ] = { 0 };                          /* °´ÕÕ×î´óÖ§³ÖµÄ¶¨Òå */
+  20          CTP_INFO CTP_Info = { 0 };
+  21          UINT8 ShareBuf[256];
+  22          
+  23          
+  24          /*Ð¾Æ¬Î¨Ò»IDµØÖ· */
+  25          #define     LAST      (*(UINT16 code *)(0x3FFA))   /* 0x3FFB ÊÇ±£Áô×Ö */
+  26          #define     FIRST     (*(UINT16 code *)(0x3FFC))
+  27          #define     SECOND    (*(UINT16 code *)(0x3FFE))
+  28          
+  29          /************************* ×Ö·û´®ÃèÊö·û¿ÉÐÞ¸Ä **********************************/
+  30          // ³§¼ÒÐÅÏ¢
+  31          UINT8 MyManuInfo[] = { 0x0E, 0x03, 'w', 0, 'c', 0, 'h', 0, '.', 0, 'c', 0, 'n', 0 };
+  32          // ²úÆ·ÐÅÏ¢
+  33          UINT8 MyProdInfo[] = 
+  34          {
+  35            0x28, 0x03, 0x55,0x00,0x53,0x00,0x42,0x00,0x32,0x00,0x49,0x00,0x49,0x00,0x43,0x00,
+  36            0x5F, 0x00, 0x43,0x00,0x54,0x00,0x50,0x00,0x5F,0x00,0x43,0x00,0x4F,0x00,0x4E,0x00,
+  37            0x54, 0x00, 0x52,0x00,0x4F,0x00,0x4C,0x00,
+  38          };
+  39          UINT8  MyManuInfo_Len;
+  40          UINT8  MyProdInfo_Len;
+  41          
+  42          
+  43          /*******************************************************************************
+  44          * Function Name  : main
+  45          * Description    :
+  46          * Input          : None
+  47          * Output         : None
+  48          * Return         : None
+  49          *******************************************************************************/
+  50          void main( void )
+  51          {
+  52   1          CfgFsys( );                                                             /* CH554Ê±ÖÓÑ¡ÔñÅäÖÃ */
+  53   1          mDelaymS(5);                                                            /* ÐÞ¸ÄÖ÷ÆµµÈ´ýÄÚ²¿¾§ÕñÎÈ¶¨,±Ø¼
+             -Ó */
+  54   1          mInitSTDIO( );                                                          /* ´®¿Ú0, P31µ÷ÊÔÐÅÏ¢Êä³ö 9600b
+C51 COMPILER V9.51   MAIN                                                                  09/24/2020 13:45:14 PAGE 2   
+
+             -ps */
+  55   1      #if DE_PRINTF
+  56   1          printf("CH554_HID_TP_V100 DEBUG\n DEBUG_DATA: "__DATE__""__TIME__" \n");
+  57   1        printf("chip unique id:%02x %02x %02x\n",FIRST,SECOND,LAST);
+  58   1      #endif
+  59   1        /* ½á¹¹Ìå²ÎÊý³õÊ¼»¯ */
+  60   1        memset(TP,0,sizeof(TP));
+  61   1        CTP_Info.x_max_pos = 0;
+  62   1        CTP_Info.y_max_pos = 0; 
+  63   1        CTP_Info.IRQ_Flag = 0;
+  64   1        
+  65   1      #ifdef USE_GT_DEVICE  
+  66   1        GT911_Init();
+  67   1      #endif
+  68   1      #ifdef USE_FT_DEVICE  
+                FT_Init();
+              #endif
+  71   1      #ifdef USE_CY_DEVICE  
+                CY_Init();
+              #endif
+  74   1      #ifdef USE_ILI_DEVICE 
+                ILI_Init();
+              #endif
+  77   1      #if 1
+  78   1        MAX_POINT = 6;                                                         /* Ä¬ÈÏ6¸öµã£¬µ±È»Ò²¿ÉÒÔÅäÖÃ×î´ó10
+             -µã,µ«ÊÇ²»Ö§³ÖXP */
+  79   1      #endif
+  80   1      
+  81   1      #if 0
+                CTP_VID = 0x2345;                                                      /* ´Ë´¦¿ÉÓÃÓÚÐÞ¸Ä VID PID£¬Èç²»ÐÞ¸
+             -ÄÊ¹ÓÃÄ¬ÈÏÖµ1A86 E2E3 */
+                CTP_PID = 0x6789;
+              #endif
+  85   1        
+  86   1        MyManuInfo_Len = sizeof(MyManuInfo);
+  87   1        MyProdInfo_Len = sizeof(MyProdInfo);
+  88   1        
+  89   1          USBDeviceInit();                                                      /* USBÉè±¸Ä£Ê½³õÊ¼»¯ */
+  90   1        EA = 1;                                                               /* ÔÊÐíµ¥Æ¬»úÖÐ¶Ï */
+  91   1        
+  92   1        while( USB_Enum_OK == 0 );                                              /* µÈ´ýUSBÃ¶¾ÙÍê³É */
+  93   1        LED_IO = 0;                                                             /* LEDÁÁ */
+  94   1        IT0 = 1;
+  95   1        EX0 = 1;                                                                /* ¿ªÆôÍâ²¿ÏÂ½µÑØÖÐ¶Ï,Æô¶¯¼ì²âÖÐ¶
+             -Ï */
+  96   1        
+  97   1        CH554WDTModeSelect(1);                                                  /* ¿ªÆôµ¥Æ¬»úÄÚ²¿¿´ÃÅ¹· */
+  98   1          while(1)
+  99   1          {
+ 100   2          CH554WDTFeed(0);
+ 101   2      #ifdef USE_GT_DEVICE      
+ 102   2          GT911_Touch_Check();
+ 103   2      #endif
+ 104   2      #ifdef USE_FT_DEVICE      
+                  FT_Touch_Check();
+              #endif
+ 107   2      #ifdef USE_CY_DEVICE    
+                  CY_Touch_Check(); 
+              #endif
+ 110   2      #ifdef USE_ILI_DEVICE 
+                  ILI_Touch_Check();
+              #endif
+C51 COMPILER V9.51   MAIN                                                                  09/24/2020 13:45:14 PAGE 3   
+
+ 113   2          }
+ 114   1      }
+ 115          
+ 116          /*******************************************************************************
+ 117          * Function Name  : CTP_ISR
+ 118          * Description    : Íâ²¿ÖÐ¶Ï0
+ 119          * Input          : None
+ 120          * Output         : None
+ 121          * Return         : None
+ 122          *******************************************************************************/
+ 123          void  CTP_ISR( void ) interrupt INT_NO_INT0 using 1                         /* USBÖÐ¶Ï·þÎñ³ÌÐò,Ê¹ÓÃ¼Ä´æÆ÷×
+             -é1 */
+ 124          {
+ 125   1        EX0 = 0;
+ 126   1        CTP_Info.IRQ_Flag = 1;
+ 127   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    186    ----
+   CONSTANT SIZE    =     90    ----
+   XDATA SIZE       =    410    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

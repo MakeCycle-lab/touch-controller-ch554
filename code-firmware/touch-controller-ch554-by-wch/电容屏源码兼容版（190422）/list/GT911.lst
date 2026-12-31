@@ -1,0 +1,328 @@
+C51 COMPILER V9.51   GT911                                                                 09/24/2020 13:45:14 PAGE 1   
+
+
+C51 COMPILER V9.51, COMPILATION OF MODULE GT911
+OBJECT MODULE PLACED IN GT911.OBJ
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE GT911.C LARGE OPTIMIZE(8,SPEED) BROWSE PRINT(.\list\GT911.lst) TABS(2)
+
+line level    source
+
+   1          /********************************** (C) COPYRIGHT *******************************
+   2          * File Name          : GT911.C
+   3          * Author             : GJ
+   4          * Version            : V2.00
+   5          * Date               : 2018-7-10 
+   6          * Description        : 电容触摸IC触摸IC驱动
+   7          *******************************************************************************/
+   8          
+   9          #include "GT911.H"
+  10          
+  11          #ifdef USE_GT_DEVICE
+  12          
+  13          const UINT16 GT911_TPX_TBL[10]=     /* 兼容所有系列，10个手指都支持 */
+  14          {     
+  15            GT_TP1_REG,
+  16            GT_TP2_REG,
+  17            GT_TP3_REG,
+  18            GT_TP4_REG,
+  19            GT_TP5_REG,
+  20            GT_TP6_REG,
+  21            GT_TP7_REG, 
+  22            GT_TP8_REG, 
+  23            GT_TP9_REG, 
+  24            GT_TP10_REG
+  25          };
+  26          
+  27          
+  28          /*******************************************************************************
+  29          * Function Name  : GT911_WR_Reg
+  30          * Description    : 向GT911写入一次数据
+  31          * Input          : reg:起始寄存器地址
+  32                             buf:数据缓缓存区
+  33                             len:写数据长度
+  34          * Output         : None
+  35          * Return         : 0,成功;1,失败.
+  36          *******************************************************************************/
+  37          static UINT8 GT911_WR_Reg(UINT16 reg,UINT8 *buf,UINT8 len)
+  38          {
+  39   1        UINT8 i;
+  40   1        UINT8 ret=0;
+  41   1        IIC_Start();
+  42   1        IIC_Send_Byte(GT_CMD_WR);     //发送写命令   
+  43   1        IIC_Wait_Ack();
+  44   1        IIC_Send_Byte(reg>>8);    //发送高8位地址
+  45   1        IIC_Wait_Ack();
+  46   1        IIC_Send_Byte(reg&0XFF);    //发送低8位地址
+  47   1        IIC_Wait_Ack();
+  48   1        for(i=0;i<len;i++)
+  49   1        {
+  50   2            IIC_Send_Byte(buf[i]);    //发数据
+  51   2          ret=IIC_Wait_Ack();
+  52   2          if(ret)break;  
+  53   2        }
+  54   1          IIC_Stop();         //产生一个停止条件      
+  55   1        return ret; 
+C51 COMPILER V9.51   GT911                                                                 09/24/2020 13:45:14 PAGE 2   
+
+  56   1      }
+  57          
+  58          /*******************************************************************************
+  59          * Function Name  : GT911_RD_Reg
+  60          * Description    : 从GT911读出一次数据
+  61          * Input          : reg:起始寄存器地址
+  62                             buf:数据缓缓存区
+  63                             len:读数据长度       
+  64          * Output         : None
+  65          * Return         : None
+  66          *******************************************************************************/
+  67          static void GT911_RD_Reg(UINT16 reg,UINT8 *buf,UINT8 len)
+  68          {
+  69   1        UINT8 i; 
+  70   1        IIC_Start();  
+  71   1        IIC_Send_Byte(GT_CMD_WR);             /* 发送写命令 */
+  72   1        IIC_Wait_Ack(); 
+  73   1        IIC_Send_Byte(reg>>8);              /* 发送高8位地址 */
+  74   1        IIC_Wait_Ack(); 
+  75   1        IIC_Send_Byte(reg&0XFF);              /* 发送低8位地址 */
+  76   1        IIC_Wait_Ack(); 
+  77   1        
+  78   1        IIC_Start(); 
+  79   1        IIC_Send_Byte(GT_CMD_RD);             /* 发送读命令 */
+  80   1        IIC_Wait_Ack(); 
+  81   1        for(i=0;i<len;i++) 
+  82   1        {
+  83   2            buf[i]=IIC_Read_Byte(i==(len-1)?0:1);     /* 发数据 */
+  84   2        } 
+  85   1          IIC_Stop();                   /* 产生一个停止条件 */
+  86   1      } 
+  87          
+  88          /*******************************************************************************
+  89          * Function Name  : GT911_Config
+  90          * Description    : 获取与配置触摸IC配置信息
+  91          * Input          : None
+  92          * Output         : None
+  93          * Return         : None
+  94          *******************************************************************************/
+  95          UINT8 GT911_Send_Cfg(void )
+  96          {
+  97   1        UINT8 i=0;
+  98   1      
+  99   1        ShareBuf[0]=0;
+ 100   1        GT911_WR_Reg( GT_CTRL_REG, ShareBuf, 1);                        /* 模式： 读坐标状态 */
+ 101   1        
+ 102   1        GT911_RD_Reg( GT_PID_REG, ShareBuf, 14 );                      /* 坐标属性信息 */
+ 103   1        CTP_Info.x_max_pos = ( (UINT16)(ShareBuf[7])<<8 ) + ShareBuf[6];
+ 104   1        CTP_Info.y_max_pos = ( (UINT16)(ShareBuf[9])<<8 ) + ShareBuf[8];
+ 105   1      
+ 106   1      #if DE_PRINTF
+ 107   1        printf("Coordinate Info\n");
+ 108   1        for( i = 0; i < 14; i++ )
+ 109   1        {
+ 110   2          printf("%02x\t",(UINT16)ShareBuf[i]);
+ 111   2        }
+ 112   1        printf("\n"); 
+ 113   1      #endif
+ 114   1        mDelaymS(200);
+ 115   1        while(1)
+ 116   1        {
+ 117   2          GT911_RD_Reg( GT_GSTID_REG, ShareBuf, 1 ); 
+C51 COMPILER V9.51   GT911                                                                 09/24/2020 13:45:14 PAGE 3   
+
+ 118   2          if(ShareBuf[0] & 0x80)
+ 119   2          {
+ 120   3            GT911_RD_Reg( GT_GSTID_REG, ShareBuf, 9 );
+ 121   3            if((ShareBuf[2]==0) && (ShareBuf[3]==0) && (ShareBuf[4]==0) && (ShareBuf[5]==0) )
+ 122   3            {
+ 123   4              ShareBuf[0] = 0;
+ 124   4              GT911_WR_Reg( GT_GSTID_REG, ShareBuf, 1);         
+ 125   4            } 
+ 126   3            else                     //清中断
+ 127   3            {
+ 128   4              break;
+ 129   4            }
+ 130   3          }
+ 131   2          else
+ 132   2          {
+ 133   3            break;
+ 134   3          }
+ 135   2          mDelaymS(15);
+ 136   2        }
+ 137   1        return 0;
+ 138   1      }
+ 139          
+ 140          /*******************************************************************************
+ 141          * Function Name  : GT911_Init
+ 142          * Description    : 触摸板初始化，获取ID，确认是否工作
+ 143          * Input          : None
+ 144          * Output         : None
+ 145          * Return         : None
+ 146          *******************************************************************************/
+ 147          void GT911_Init(void)
+ 148          {
+ 149   1      #if DE_PRINTF
+ 150   1        printf("gt init\n");
+ 151   1      #endif
+ 152   1        I2c_Init();
+ 153   1        /* SET ADDRESS 0x28/0x29*/
+ 154   1      #if (GT_DEV_ADDR == 0X14) 
+                CTP_RST(1);
+                CTP_INT(0);
+                mDelaymS(5);
+                CTP_RST(0);
+                mDelayuS(120);
+                CTP_INT(1);
+                mDelayuS(120);
+                CTP_RST(1);
+              #elif (GT_DEV_ADDR == 0X5D) 
+ 164   1        CTP_RST(1);
+ 165   1        CTP_INT(0);
+ 166   1        mDelayuS(7);
+ 167   1        CTP_RST(0); 
+ 168   1        mDelayuS(120);
+ 169   1        CTP_RST(1);
+ 170   1      #endif  
+ 171   1        mDelaymS(60);
+ 172   1        CTP_INT(1);
+ 173   1        
+ 174   1        /* Config system infomation */  
+ 175   1        GT911_Send_Cfg();
+ 176   1        Get_Config_Info();
+ 177   1      //  CTP_Info.x_max_pos = 800;
+ 178   1      //  CTP_Info.y_max_pos = 1280;
+ 179   1        CTP_Info.X_Resolution = 4096 /(float)CTP_Info.x_max_pos;
+C51 COMPILER V9.51   GT911                                                                 09/24/2020 13:45:14 PAGE 4   
+
+ 180   1        CTP_Info.Y_Resolution = 4096 /(float)CTP_Info.y_max_pos;  
+ 181   1      #if DE_PRINTF
+ 182   1        printf("cpt x:%d y:%d\n",CTP_Info.x_max_pos,CTP_Info.y_max_pos);
+ 183   1        printf("ratio: %f %f\n",CTP_Info.X_Resolution,CTP_Info.Y_Resolution);
+ 184   1      #endif
+ 185   1      }
+ 186          
+ 187          /*******************************************************************************
+ 188          * Function Name  : GT911_Touch_Check
+ 189          * Description    : 按键检测与上传
+ 190          * Input          : None
+ 191          * Output         : None
+ 192          * Return         : None
+ 193          *******************************************************************************/
+ 194          UINT8 GT911_Touch_Check( void )
+ 195          {
+ 196   1        if( CTP_Info.IRQ_Flag == 1 )
+ 197   1        {
+ 198   2          if( GT911_Scan() == 1 )
+ 199   2          {
+ 200   3            Absolute_Up_Pack( &TP, CTP_Info.Press_Flag );
+ 201   3          }
+ 202   2          
+ 203   2          CTP_Info.IRQ_Flag = 0;    
+ 204   2          EX0 = 1;
+ 205   2        }
+ 206   1        return 0;
+ 207   1      }
+ 208          
+ 209          
+ 210          /*******************************************************************************
+ 211          * Function Name  : GT911_Scan
+ 212          * Description    : 扫描触摸屏(采用查询方式)
+ 213          * Input          : None
+ 214          * Output         : None
+ 215          * Return         : 0,触屏无触摸;1,触屏有触摸
+ 216          *******************************************************************************/
+ 217          UINT8 GT911_Scan( void )
+ 218          { 
+ 219   1        UINT16 id ;                                        //当前这次ID位域
+ 220   1        UINT8 i;
+ 221   1        UINT8 temp;
+ 222   1        UINT8 point_num;
+ 223   1        
+ 224   1        GT911_RD_Reg(GT_GSTID_REG,&point_num,1);                //读取触摸点的状态 
+ 225   1        if( ( point_num & BIT7 ) == 0 )                                      /* 正常不会执行这个的,表示GT芯片是否
+             -准备好 */
+ 226   1        {
+ 227   2          return 0;
+ 228   2        }
+ 229   1        point_num = point_num&0x0F;
+ 230   1        id = 0;
+ 231   1        
+ 232   1      //  printf("point:%d\n",(UINT16)point_num);
+ 233   1        if(point_num > MAX_POINT)   point_num = MAX_POINT;
+ 234   1        
+ 235   1        for( i = 0; i != point_num; i++ )
+ 236   1        {
+ 237   2          GT911_RD_Reg( GT911_TPX_TBL[i], ShareBuf, 5 );
+ 238   2      //    printf("%02x %02x %02x %02x %02x\n",(UINT16)ShareBuf[0],(UINT16)ShareBuf[1],(UINT16)ShareBuf[2],(UINT1
+             -6)ShareBuf[3],(UINT16)ShareBuf[4]);
+ 239   2          
+C51 COMPILER V9.51   GT911                                                                 09/24/2020 13:45:14 PAGE 5   
+
+ 240   2          //分析是否有效按下的点，可能point_num里面有全0的点。
+ 241   2          if( (ShareBuf[0] != 0) || (*((UINT32 *)&ShareBuf[1]) != 0) )
+ 242   2          {
+ 243   3            id |= (1<<ShareBuf[0]);
+ 244   3            TP[ ShareBuf[0] ].Tip_Switch = 1;
+ 245   3            TP[ ShareBuf[0] ].Contact_Identifier = ShareBuf[0];
+ 246   3            if( CTP_Info.x_y_swap == 1 )
+ 247   3            {
+ 248   4              TP[ShareBuf[0]].Y_pos = ( ((UINT16)ShareBuf[2]<<8)+ShareBuf[1] ) * CTP_Info.X_Resolution;
+ 249   4              TP[ShareBuf[0]].X_pos = ( ((UINT16)ShareBuf[4]<<8)+ShareBuf[3] ) * CTP_Info.Y_Resolution;
+ 250   4            }
+ 251   3            else
+ 252   3            {
+ 253   4              TP[ShareBuf[0]].X_pos = ( ((UINT16)ShareBuf[2]<<8)+ShareBuf[1] ) * CTP_Info.X_Resolution;
+ 254   4              TP[ShareBuf[0]].Y_pos = ( ((UINT16)ShareBuf[4]<<8)+ShareBuf[3] ) * CTP_Info.Y_Resolution;             
+ 255   4            }
+ 256   3            TP[ShareBuf[0]].Resolution_Multi = 0x0030;
+ 257   3            
+ 258   3            if ( CTP_Info.x_mirror == 1 )
+ 259   3            {
+ 260   4              if(TP[ShareBuf[0]].X_pos > 4096)
+ 261   4                TP[ShareBuf[0]].X_pos = 0;
+ 262   4              else
+ 263   4                TP[ShareBuf[0]].X_pos = 4096 - TP[ShareBuf[0]].X_pos;
+ 264   4            }
+ 265   3            
+ 266   3            if ( CTP_Info.y_mirror == 1 )
+ 267   3            {
+ 268   4              if(TP[ShareBuf[0]].Y_pos > 4096)
+ 269   4                TP[ShareBuf[0]].Y_pos = 0;
+ 270   4              else
+ 271   4                TP[ShareBuf[0]].Y_pos = 4096 - TP[ShareBuf[0]].Y_pos;
+ 272   4            }
+ 273   3          }
+ 274   2        }
+ 275   1        //根据id相应位为0，清零TP[].Tip_Switch
+ 276   1        for(i=0;i!=MAX_POINT;i++)
+ 277   1        {
+ 278   2          if((id & (1<<i)) == 0)
+ 279   2          {
+ 280   3            TP[i].Tip_Switch = 0;     
+ 281   3          }
+ 282   2        } 
+ 283   1        CTP_Info.Press_Flag = id;                                //按下标志位域
+ 284   1        
+ 285   1        temp = 0;
+ 286   1        GT911_WR_Reg(GT_GSTID_REG,&temp,1);             //清标志    
+ 287   1        
+ 288   1        return 1;
+ 289   1      }
+ 290          
+ 291          #endif
+ 292          
+ 293          /* END OF FILE */
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1518    ----
+   CONSTANT SIZE    =     63    ----
+   XDATA SIZE       =     20      21
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+C51 COMPILER V9.51   GT911                                                                 09/24/2020 13:45:14 PAGE 6   
+
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

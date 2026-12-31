@@ -1,0 +1,620 @@
+ASxxxx Linker V03.00/V05.40 + sdld,  page 1.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+CABS                                00000000    00000000 =           0. bytes (ABS,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   00000000  l_BIT_BANK                      
+C:   00000000  l_BSEG                          
+C:   00000000  l_BSEG_BYTES                    
+C:   00000000  l_CABS                          
+C:   00000000  l_GSINIT                        
+C:   00000000  l_GSINIT1                       
+C:   00000000  l_GSINIT5                       
+C:   00000000  l_IABS                          
+C:   00000000  l_PSEG                          
+C:   00000000  l_REG_BANK_1                    
+C:   00000000  l_REG_BANK_2                    
+C:   00000000  l_REG_BANK_3                    
+C:   00000000  l_RSEG                          
+C:   00000000  l_RSEG0                         
+C:   00000000  l_RSEG1                         
+C:   00000000  l_XABS                          
+C:   00000000  l_XINIT                         
+C:   00000000  l_XISEG                         
+C:   00000000  l__CODE                         
+C:   00000000  s_BSEG                          
+C:   00000000  s_CABS                          
+C:   00000000  s_DSEG                          
+C:   00000000  s_HOME                          
+C:   00000000  s_IABS                          
+C:   00000000  s_REG_BANK_0                    
+C:   00000000  s_RSEG                          
+C:   00000000  s_RSEG0                         
+C:   00000000  s_RSEG1                         
+C:   00000000  s_XABS                          
+C:   00000001  s_PSEG                          
+C:   00000001  s_XSEG                          
+C:   00000003  l_GSFINAL                       
+C:   00000003  l_GSINIT0                       
+C:   00000004  l_OSEG                          
+C:   00000006  l_ISEG                          
+C:   00000008  l_REG_BANK_0                    
+C:   00000008  s_REG_BANK_1                    
+C:   0000000A  l_GSINIT2                       
+C:   00000010  s_REG_BANK_2                    
+C:   00000018  s_BIT_BANK                      
+C:   00000018  s_REG_BANK_3                    
+C:   00000020  s_BSEG_BYTES                    
+C:   00000020  s__CODE                         
+C:   00000022  l_GSINIT3                       
+C:   0000002A  l_GSINIT4                       
+C:   0000003F  s_OSEG                          
+C:   00000043  s_ISEG                          
+C:   00000049  s_SSEG                          
+C:   0000004C  l_HOME                          
+C:   0000004C  s_GSINIT0                       
+ASxxxx Linker V03.00/V05.40 + sdld,  page 2.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+CABS                                00000000    00000000 =           0. bytes (ABS,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   0000004F  s_GSINIT1                       
+C:   0000004F  s_GSINIT2                       
+C:   00000059  s_GSINIT3                       
+C:   0000007B  s_GSINIT4                       
+C:   00000080  l_DSEG                          
+C:   000000A5  s_GSFINAL                       
+C:   000000A5  s_GSINIT                        
+C:   000000A5  s_GSINIT5                       
+C:   000000A8  s_CSEG                          
+C:   000000B7  l_SSEG                          
+C:   00000100  l_IRAM                          
+C:   00000100  l_XSEG                          
+C:   00000101  s_XISEG                         
+C:   00000137  l_CONST                         
+C:   00000DA7  l_CSEG                          
+C:   00000E4F  s_CONST                         
+C:   00000F86  s_XINIT                         
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 3.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000000  .__.ABS.                           _bp
+     00000080  _ADC_CHAN0                         IIC
+     00000080  _ADC_CTRL                          IIC
+     00000081  _ADC_CHAN1                         IIC
+     00000081  _SP                                IIC
+     00000082  _DPL                               IIC
+     00000083  _CMP_CHAN                          IIC
+     00000083  _DPH                               IIC
+     00000084  _ADC_START                         IIC
+     00000084  _ROM_ADDR                          IIC
+     00000084  _ROM_ADDR_L                        IIC
+     00000085  _ADC_IF                            IIC
+     00000085  _ROM_ADDR_H                        IIC
+     00000086  _CMP_IF                            IIC
+     00000086  _ROM_CTRL                          IIC
+     00000087  _CMPO                              IIC
+     00000087  _PCON                              IIC
+     00000088  _IT0                               IIC
+     00000088  _TCON                              IIC
+     00000089  _IE0                               IIC
+     00000089  _TMOD                              IIC
+     0000008A  _IT1                               IIC
+     0000008A  _TL0                               IIC
+     0000008B  _IE1                               IIC
+     0000008B  _TL1                               IIC
+     0000008C  _TH0                               IIC
+     0000008C  _TR0                               IIC
+     0000008D  _TF0                               IIC
+     0000008D  _TH1                               IIC
+     0000008E  _ROM_DATA                          IIC
+     0000008E  _ROM_DATA_L                        IIC
+     0000008E  _TR1                               IIC
+     0000008F  _ROM_DATA_H                        IIC
+     0000008F  _TF1                               IIC
+     00000090  _CAP1                              IIC
+     00000090  _P1                                IIC
+     00000090  _T2                                IIC
+     00000090  _TIN0                              IIC
+     00000091  _AIN0                              IIC
+     00000091  _CAP2                              IIC
+     00000091  _T2EX                              IIC
+     00000091  _TIN1                              IIC
+     00000091  _USB_C_CTRL                        IIC
+     00000091  _VBUS2                             IIC
+     00000092  _P1_MOD_OC                         IIC
+     00000092  _RXD_                              IIC
+     00000093  _P1_DIR_PU                         IIC
+     00000093  _TXD_                              IIC
+     00000094  _AIN1                              IIC
+     00000094  _CAP1_                             IIC
+ASxxxx Linker V03.00/V05.40 + sdld,  page 4.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000094  _IIC_SCL                           IIC
+     00000094  _SCS                               IIC
+     00000094  _T2_                               IIC
+     00000094  _TIN2                              IIC
+     00000094  _UCC1                              IIC
+     00000095  _AIN2                              IIC
+     00000095  _IIC_SDA                           IIC
+     00000095  _MOSI                              IIC
+     00000095  _PWM1                              IIC
+     00000095  _TIN3                              IIC
+     00000095  _UCC2                              IIC
+     00000096  _MISO                              IIC
+     00000096  _P3_MOD_OC                         IIC
+     00000096  _RST_PIN                           IIC
+     00000096  _RXD1                              IIC
+     00000096  _TIN4                              IIC
+     00000097  _LED_IO                            IIC
+     00000097  _P3_DIR_PU                         IIC
+     00000097  _SCK                               IIC
+     00000097  _TIN5                              IIC
+     00000097  _TXD1                              IIC
+     00000098  _RI                                IIC
+     00000098  _SCON                              IIC
+     00000099  _SBUF                              IIC
+     00000099  _TI                                IIC
+     0000009A  _ADC_CFG                           IIC
+     0000009A  _RB8                               IIC
+     0000009B  _PWM_DATA2                         IIC
+     0000009B  _TB8                               IIC
+     0000009C  _PWM_DATA1                         IIC
+     0000009C  _REN                               IIC
+     0000009D  _PWM_CTRL                          IIC
+     0000009D  _SM2                               IIC
+     0000009E  _PWM_CK_SE                         IIC
+     0000009E  _SM1                               IIC
+     0000009F  _ADC_DATA                          IIC
+     0000009F  _SM0                               IIC
+     000000A0  _P2                                IIC
+     000000A0  __XPAGE                            
+     000000A1  _SAFE_MOD                          IIC
+     000000A2  _XBUS_AUX                          IIC
+     000000A8  _EX0                               IIC
+     000000A8  _IE                                IIC
+     000000A9  _ET0                               IIC
+     000000A9  _WAKE_CTRL                         IIC
+     000000AA  _EX1                               IIC
+     000000AB  _ET1                               IIC
+     000000AC  _ES                                IIC
+     000000AD  _ET2                               IIC
+     000000AE  _E_DIS                             IIC
+     000000AF  _EA                                IIC
+ASxxxx Linker V03.00/V05.40 + sdld,  page 5.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000000B0  _P3                                IIC
+     000000B0  _PWM1_                             IIC
+     000000B0  _RXD                               IIC
+     000000B1  _GLOBAL_CFG                        IIC
+     000000B1  _PWM2_                             IIC
+     000000B1  _TXD                               IIC
+     000000B2  _AIN3                              IIC
+     000000B2  _INT0                              IIC
+     000000B2  _INT_PIN                           IIC
+     000000B2  _TXD1_                             IIC
+     000000B2  _VBUS1                             IIC
+     000000B3  _INT1                              IIC
+     000000B4  _PWM2                              IIC
+     000000B4  _RXD1_                             IIC
+     000000B4  _T0                                IIC
+     000000B5  _T1                                IIC
+     000000B6  _UDP                               IIC
+     000000B7  _UDM                               IIC
+     000000B8  _IP                                IIC
+     000000B8  _PX0                               IIC
+     000000B9  _CLOCK_CFG                         IIC
+     000000B9  _PT0                               IIC
+     000000BA  _PX1                               IIC
+     000000BB  _PT1                               IIC
+     000000BC  _PS                                IIC
+     000000BD  _PT2                               IIC
+     000000BE  _PL_FLAG                           IIC
+     000000BF  _PH_FLAG                           IIC
+     000000C0  _SCON1                             IIC
+     000000C0  _U1RI                              IIC
+     000000C1  _SBUF1                             IIC
+     000000C1  _U1TI                              IIC
+     000000C2  _SBAUD1                            IIC
+     000000C2  _U1RB8                             IIC
+     000000C3  _TKEY_CTRL                         IIC
+     000000C3  _U1TB8                             IIC
+     000000C4  _TKEY_DAT                          IIC
+     000000C4  _TKEY_DATL                         IIC
+     000000C4  _U1REN                             IIC
+     000000C5  _TKEY_DATH                         IIC
+     000000C5  _U1SMOD                            IIC
+     000000C6  _PIN_FUNC                          IIC
+     000000C7  _GPIO_IE                           IIC
+     000000C7  _U1SM0                             IIC
+     000000C8  _CP_RL2                            IIC
+     000000C8  _T2CON                             IIC
+     000000C9  _C_T2                              IIC
+     000000C9  _T2MOD                             IIC
+     000000CA  _RCAP2                             IIC
+     000000CA  _RCAP2L                            IIC
+     000000CA  _TR2                               IIC
+ASxxxx Linker V03.00/V05.40 + sdld,  page 6.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000000CB  _EXEN2                             IIC
+     000000CB  _RCAP2H                            IIC
+     000000CC  _T2COUNT                           IIC
+     000000CC  _TCLK                              IIC
+     000000CC  _TL2                               IIC
+     000000CD  _RCLK                              IIC
+     000000CD  _TH2                               IIC
+     000000CE  _EXF2                              IIC
+     000000CE  _T2CAP1                            IIC
+     000000CE  _T2CAP1L                           IIC
+     000000CF  _CAP1F                             IIC
+     000000CF  _T2CAP1H                           IIC
+     000000CF  _TF2                               IIC
+     000000D0  _P                                 IIC
+     000000D0  _PSW                               IIC
+     000000D1  _F1                                IIC
+     000000D1  _UDEV_CTRL                         IIC
+     000000D2  _OV                                IIC
+     000000D2  _UEP1_CTRL                         IIC
+     000000D3  _RS0                               IIC
+     000000D3  _UEP1_T_LEN                        IIC
+     000000D4  _RS1                               IIC
+     000000D4  _UEP2_CTRL                         IIC
+     000000D5  _F0                                IIC
+     000000D5  _UEP2_T_LEN                        IIC
+     000000D6  _AC                                IIC
+     000000D6  _UEP3_CTRL                         IIC
+     000000D7  _CY                                IIC
+     000000D7  _UEP3_T_LEN                        IIC
+     000000D8  _UIF_BUS_RST                       IIC
+     000000D8  _UIF_DETECT                        IIC
+     000000D8  _USB_INT_FG                        IIC
+     000000D9  _UIF_TRANSFER                      IIC
+     000000D9  _USB_INT_ST                        IIC
+     000000DA  _UIF_SUSPEND                       IIC
+     000000DA  _USB_MIS_ST                        IIC
+     000000DB  _UIF_HST_SOF                       IIC
+     000000DB  _USB_RX_LEN                        IIC
+     000000DC  _UEP0_CTRL                         IIC
+     000000DC  _UIF_FIFO_OV                       IIC
+     000000DD  _UEP0_T_LEN                        IIC
+     000000DD  _U_SIE_FREE                        IIC
+     000000DE  _UEP4_CTRL                         IIC
+     000000DE  _U_TOG_OK                          IIC
+     000000DF  _UEP4_T_LEN                        IIC
+     000000DF  _U_IS_NAK                          IIC
+     000000E0  _ACC                               IIC
+     000000E1  _USB_INT_EN                        IIC
+     000000E2  _USB_CTRL                          IIC
+     000000E3  _USB_DEV_AD                        IIC
+     000000E4  _UEP2_DMA                          IIC
+ASxxxx Linker V03.00/V05.40 + sdld,  page 7.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000000E4  _UEP2_DMA_L                        IIC
+     000000E5  _UEP2_DMA_H                        IIC
+     000000E6  _UEP3_DMA                          IIC
+     000000E6  _UEP3_DMA_L                        IIC
+     000000E7  _UEP3_DMA_H                        IIC
+     000000E8  _IE_EX                             IIC
+     000000E8  _IE_SPI0                           IIC
+     000000E9  _IE_TKEY                           IIC
+     000000E9  _IP_EX                             IIC
+     000000EA  _IE_USB                            IIC
+     000000EA  _UEP4_1_MOD                        IIC
+     000000EB  _IE_ADC                            IIC
+     000000EB  _UEP2_3_MOD                        IIC
+     000000EC  _IE_UART1                          IIC
+     000000EC  _UEP0_DMA                          IIC
+     000000EC  _UEP0_DMA_L                        IIC
+     000000ED  _IE_PWMX                           IIC
+     000000ED  _UEP0_DMA_H                        IIC
+     000000EE  _IE_GPIO                           IIC
+     000000EE  _UEP1_DMA                          IIC
+     000000EE  _UEP1_DMA_L                        IIC
+     000000EF  _IE_WDOG                           IIC
+     000000EF  _UEP1_DMA_H                        IIC
+     000000F0  _B                                 IIC
+     000000F5  _B_5                               _gptrget
+     000000F6  _B_6                               _gptrget
+     000000F7  _B_7                               _gptrget
+     000000F8  _S0_R_FIFO                         IIC
+     000000F8  _SPI0_STAT                         IIC
+     000000F9  _SPI0_DATA                         IIC
+     000000FA  _S0_T_FIFO                         IIC
+     000000FA  _SPI0_CTRL                         IIC
+     000000FB  _S0_FREE                           IIC
+     000000FB  _SPI0_CK_SE                        IIC
+     000000FC  _S0_IF_BYTE                        IIC
+     000000FC  _SPI0_SETUP                        IIC
+     000000FD  _S0_IF_FIRST                       IIC
+     000000FE  _RESET_KEEP                        IIC
+     000000FE  _S0_IF_OV                          IIC
+     000000FF  _S0_FST_ACT                        IIC
+     000000FF  _WDOG_COUNT                        IIC
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 8.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+REG_BANK_0                          00000000    00000008 =           8. bytes (REL,OVR)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 9.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+DSEG                                00000000    00000080 =         128. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000000A  _GT911_WR_Reg_PARM_2               IIC
+     0000000D  _GT911_WR_Reg_PARM_3               IIC
+     0000000E  _GT911_RD_Reg_PARM_2               IIC
+     00000011  _GT911_RD_Reg_PARM_3               IIC
+     00000012  _vprintf_PARM_2                    vprintf
+     00000020  __print_format_PARM_2              printf_large
+     00000023  __print_format_PARM_3              printf_large
+     00000026  __print_format_PARM_4              printf_large
+     0000003E  _bp                                _bp
+ASxxxx Linker V03.00/V05.40 + sdld,  page 10.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+OSEG                                0000003F    00000004 =           4. bytes (REL,OVR)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000003F  _GT911_Calc_Checksum_PARM_2        MAIN
+     0000003F  __gptrput_PARM_2                   _gptrput
+     0000003F  __mulint_PARM_2                    _mulint
+ASxxxx Linker V03.00/V05.40 + sdld,  page 11.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+ISEG                                00000043    00000006 =           6. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 12.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+SSEG                                00000049    000000B7 =         183. bytes (REL,OVR)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000049  __start__stack                     MAIN
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 13.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+XSEG                                00000001    00000100 =         256. bytes (REL,CON,XDATA)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+D:   00000001  _ShareBuf                          MAIN
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 14.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+HOME                                00000000    0000004C =          76. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   00000008  sdcc_atomic_exchange_rollback_st   MAIN
+C:   0000002F  sdcc_atomic_exchange_gptr_impl     MAIN
+C:   0000002F  sdcc_atomic_exchange_rollback_en   MAIN
+C:   0000003F  sdcc_atomic_compare_exchange_gpt   MAIN
+C:   00000049  __sdcc_program_startup             MAIN
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 15.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+GSINIT0                             0000004C    00000003 =           3. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   0000004C  __sdcc_gsinit_startup              
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 16.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+GSINIT2                             0000004F    0000000A =          10. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 17.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+GSINIT3                             00000059    00000022 =          34. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   00000059  __mcs51_genXINIT                   
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 18.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+GSINIT4                             0000007B    0000002A =          42. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   0000007B  __mcs51_genRAMCLEAR                
+C:   00000081  __mcs51_genXRAMCLEAR               
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 19.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+GSFINAL                             000000A5    00000003 =           3. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00/V05.40 + sdld,  page 20.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+CSEG                                000000A8    00000DA7 =        3495. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   000000A8  _GT911_Calc_Checksum               MAIN
+C:   000000EA  _GT911_Update_Firmware_Config      MAIN
+C:   000002AA  _Led_Init                          MAIN
+C:   000002B3  _main                              MAIN
+C:   000002F3  _CfgFsys                           Debug
+C:   00000305  _mDelayuS                          Debug
+C:   0000031B  _mDelaymS                          Debug
+C:   00000339  _CH554UART0Alter                   Debug
+C:   0000033D  _mInitSTDIO                        Debug
+C:   0000035F  _CH554UART0RcvByte                 Debug
+C:   00000368  _CH554UART0SendByte                Debug
+C:   00000371  _putchar                           Debug
+C:   0000039B  _UART1Setup                        Debug
+C:   000003A5  _CH554UART1RcvByte                 Debug
+C:   000003AE  _CH554UART1SendByte                Debug
+C:   000003B7  _CH554WDTModeSelect                Debug
+C:   000003D1  _CH554WDTFeed                      Debug
+C:   000003D5  _I2c_Init                          IIC
+C:   000003ED  _IIC_Start                         IIC
+C:   00000405  _IIC_Stop                          IIC
+C:   00000415  _IIC_Ack                           IIC
+C:   00000432  _IIC_Nack                          IIC
+C:   0000044C  _IIC_Wait_Ack                      IIC
+C:   0000047D  _IIC_Send_Byte                     IIC
+C:   000004D8  _IIC_Read_Byte                     IIC
+C:   00000528  _GT911_WR_Reg                      IIC
+C:   000005A0  _GT911_RD_Reg                      IIC
+C:   00000630  _GT911_Init                        IIC
+C:   00000665  __gptrput                          _gptrput
+C:   0000068F  _vprintf                           vprintf
+C:   000006A8  _printf                            vprintf
+C:   00000766  __print_format                     printf_large
+C:   00000DFA  _strlen                            strlen
+C:   00000E12  __mulint                           _mulint
+C:   00000E12  __mulint_dummy                     _mulint
+C:   00000E2F  __gptrget                          _gptrget
+C:   00000E4B  ___sdcc_external_startup           _startup
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 21.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+CONST                               00000E4F    00000137 =         311. bytes (REL,CON,CODE)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+C:   00000EB8  _GT911_CFG_TBL                     MAIN
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 22.
+
+Files Linked                              [ module(s) ]
+
+MAIN.rel                                  [  ]
+Debug.rel                                 [  ]
+IIC.rel                                   [  ]
+
+
+Libraries Linked                          [ object file ]
+
+C:\Program Files\SDCC\bin\..\lib\small/mcs51.lib
+                                          [ crtclear.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/mcs51.lib
+                                          [ crtxinit.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/libsdcc.lib
+                                          [ _gptrput.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/mcs51.lib
+                                          [ crtxclear.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/libsdcc.lib
+                                          [ vprintf.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/libsdcc.lib
+                                          [ printf_large.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/mcs51.lib
+                                          [ crtpagesfr.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/libsdcc.lib
+                                          [ strlen.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/libint.lib
+                                          [ _mulint.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/mcs51.lib
+                                          [ crtstart.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/libsdcc.lib
+                                          [ _gptrget.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/libsdcc.lib
+                                          [ _startup.rel ]
+C:\Program Files\SDCC\bin\..\lib\small/libsdcc.lib
+                                          [ _bp.rel ]
+
+ASxxxx Linker V03.00/V05.40 + sdld,  page 23.
+
+User Base Address Definitions
+
+HOME = 0x0000
+XSEG = 0x0001
+PSEG = 0x0001
+ISEG = 0x0000
+BSEG = 0x0000
+
+
