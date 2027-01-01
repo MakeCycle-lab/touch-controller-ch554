@@ -13,7 +13,7 @@
 - `gerber/`: zipped Gerber files, ready to send off for PCBs
 - `schematic-pdf/`: schematic PDF
 
-The current board hardware version is `261202` (drawn on December 2, 2026, based on WCH's original official package and using the official precompiled `HID_TP_GT_V100.hex` firmware). The current archived snapshot tag is `HW261202-V100`; see the [changelog](changelog/) for the full update history.
+The current board hardware version is `261202` (drawn on December 2, 2026, based on WCH's original official package and using the official precompiled `HID_TP_GT_V100.hex` firmware). The current version tag is `RELEASE-270102`; see the [changelog](changelog/) for the full update history.
 
 ---
 
@@ -39,7 +39,7 @@ The touch adapter board only turns the touchscreen interface into I2C. To DIY a 
 
 The CH554 touch controller currently works with multiple iPad touch adapter boards. Model-specific GT9110 configuration update firmware (`GT911_Update_AXXXX.hex`) and EEPROM files live in the corresponding iPad model repository under `touch-adapter/firmware/`. This repository provides the universal CH554 main firmware (`HID_TP_GT_V100.hex`), the cfg update source code, and the flashing procedure. Here's how to put them together:
 
-1. Pick the board version (Git tag) that suits your connector, shape and thickness. The current board hardware version is `261202` (archived snapshot `HW261202-V100`).
+1. Pick the board version (Git tag) that suits your connector, shape and thickness. The current board hardware version is `261202` (current version `RELEASE-270102`).
 2. Download the cfg update firmware from your iPad model repository, flash it to the controller, then connect the touch adapter board to update the cfg on its GT9110 chip. For example, for an iPad 3, take `GT911_Update_A1416.hex` from the iPad 3 / iPad 4 repository, flash it to the controller, and connect the touch adapter board to run the cfg update.
 3. Flash the USB touchscreen main firmware (`HID_TP_GT_V100.hex`) supported by the touch driver, along with the EEPROM file if your screen needs one (EEPROM is optional; some touchscreens don't need it).
 4. Connect the touch adapter board to the touch controller, then plug the controller into the mainboard's 4P USB socket (or a computer's USB port). Power on and it's ready.
@@ -103,4 +103,4 @@ If the official site changes and the link stops working, search for the download
 
 ## Versions
 
-Current archived snapshot: `HW261202-V100` (PCB `261202`, WCH official `HID_TP_GT_V100.hex` firmware, a historical tag from before the naming switch, covering the full file set). Future updates use `UPDATE-yyMMdd`. See [changelog](changelog/) for the full update history.
+Current version: `RELEASE-270102`. See [changelog](changelog/) for the full update history.
