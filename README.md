@@ -5,8 +5,7 @@
 - `code-firmware/`: firmware and source code
   - `gt911-update-config-by-makecycle/`: source code for updating GT9xx chip configuration
   - `touch-controller-ch554-by-wch/`: WCH's original official package
-  - `GT911_Update_AXXXX.hex`: configuration update firmware for different iPad models, where `XXXX` is the iPad model. For example, `GT911_Update_A1416.hex` is the GT9110 configuration update firmware for iPad 3 (A1416)
-  - `HID_TP_GT_V100.hex`: CH554 touch controller firmware. Once the configuration has been updated, flash this touch controller firmware to get a working USB touchscreen. All iPad models use this same firmware
+  - `HID_TP_GT_V100.hex`: universal CH554 touch controller main firmware, provided in this repository. Once the GT9110 configuration has been updated, flash this firmware to get a working USB touchscreen. All iPad models use this same firmware
 - `photos/`: images used in this project
 - `VERYYMMDD/`: build files for CH554 touch controller boards from different dates, with small differences in details and connectors. `YYMMDD` is the date — for example, `VER261202` refers to the board drawn on December 2, 2026. All `VERYYMMDD` boards so far are based on WCH's original official package and use the official precompiled `HID_TP_GT_V100.hex` firmware directly
 
@@ -32,10 +31,10 @@ The touch adapter board only turns the touchscreen interface into I2C. To DIY a 
 
 ### Combining the touch controller with a touch adapter board
 
-The CH554 touch controller currently works with multiple iPad touch adapter boards. Here's how to put them together:
+The CH554 touch controller currently works with multiple iPad touch adapter boards. Model-specific GT9110 configuration update firmware (`GT911_Update_AXXXX.hex`) and EEPROM files live in the corresponding iPad model repository under `touch-adapter/VERXXXXXX/firmware/`. This repository provides the universal CH554 main firmware (`HID_TP_GT_V100.hex`), the cfg update source code, and the flashing procedure. Here's how to put them together:
 
 1. Pick the `VERYYMMDD` board that suits your connector, shape and thickness.
-2. Flash the cfg update firmware for your iPad's touchscreen to the controller, then connect the touch adapter board to update the cfg on its GT9110 chip. For example, for an iPad 3, flash `GT911_Update_A1416.hex` to the controller and connect the touch adapter board to run the cfg update.
+2. Download the cfg update firmware from your iPad model repository, flash it to the controller, then connect the touch adapter board to update the cfg on its GT9110 chip. For example, for an iPad 3, take `GT911_Update_A1416.hex` from the iPad 3 / iPad 4 repository, flash it to the controller, and connect the touch adapter board to run the cfg update.
 3. Flash the USB touchscreen main firmware (`HID_TP_GT_V100.hex`) supported by the touch driver, along with the EEPROM file if your screen needs one (EEPROM is optional; some touchscreens don't need it).
 4. Connect the touch adapter board to the touch controller, then plug the controller into the mainboard's 4P USB socket (or a computer's USB port). Power on and it's ready.
 
@@ -43,15 +42,15 @@ Here are two examples from the iPad family — iPad 3 and iPad Air 2:
 
 **iPad 3 (A1416) touchscreen setup:**
 
-1. Choose a touch controller board compatible with iPad 3, such as the `VER261202` board in the `touch-controller-ch554` repository. (Which controllers are compatible with iPad 3 is noted in the iPad 3 repository.)
-2. Flash `GT911_Update_A1416.hex` to the `VER261202` board to update the cfg on the iPad 3 touch adapter board's GT9110 chip.
+1. Choose a touch controller board compatible with iPad 3, such as the `VER261202` board in this repository. (Which controllers are compatible with iPad 3 is noted in the iPad 3 / iPad 4 repository.)
+2. Download `GT911_Update_A1416.hex` from `touch-adapter/VERXXXXXX/firmware/` in the iPad 3 / iPad 4 repository and flash it to the `VER261202` board to update the cfg on the iPad 3 touch adapter board's GT9110 chip.
 3. Flash `HID_TP_GT_V100.hex` and the iPad 3 EEPROM file to the `VER261202` board.
 4. Connect the touch adapter board to the touch controller, then plug the controller into the mainboard's 4P USB socket. Power on and it's ready.
 
 **iPad Air 2 (A1566) touchscreen setup:**
 
-1. Choose a touch controller board compatible with iPad Air 2, such as the `VER261202` board in the `touch-controller-ch554` repository. (Which controllers are compatible with iPad Air 2 is noted in the iPad Air 2 repository.)
-2. Flash `GT911_Update_A1566.hex` to the `VER261202` board to update the cfg on the iPad Air 2 touch adapter board's GT9110 chip.
+1. Choose a touch controller board compatible with iPad Air 2, such as the `VER261202` board in this repository. (Which controllers are compatible with iPad Air 2 is noted in the iPad Air 2 repository.)
+2. Download `GT911_Update_A1566.hex` from `touch-adapter/VERXXXXXX/firmware/` in the iPad Air 2 repository and flash it to the `VER261202` board to update the cfg on the iPad Air 2 touch adapter board's GT9110 chip.
 3. Flash `HID_TP_GT_V100.hex` to the `VER261202` board. (Air 2 doesn't need an EEPROM file.)
 4. Connect the touch adapter board to the touch controller, then plug the controller into the mainboard's 4P USB socket. Power on and it's ready.
 
@@ -80,9 +79,9 @@ If the official site changes and the link stops working, search for the download
 
 ![WCHISPStudio V4.00 flashing screen](photos/ch554-download-wchispstudio-v4.00-261219.jpg)
 
-4. In area 3 of the image above, click the `...` button on the Object File 1 row to select the `GT911_Update_AXXXX.hex` firmware to flash, and adjust the software settings to match area 4.
+4. In area 3 of the image above, click the `...` button on the Object File 1 row to select the cfg update firmware (`GT911_Update_AXXXX.hex`) downloaded from your iPad model repository, and adjust the software settings to match area 4.
 5. Click the Download button in area 5. When it finishes, you'll see a result like area 6: `succeed!`
-6. After flashing `GT911_Update_AXXXX.hex`, the controller automatically runs the program to update the cfg on the GT9110 chip of the touch adapter board. The LED indicates the status:
+6. After flashing the cfg update firmware, the controller automatically runs the program to update the cfg on the GT9110 chip of the touch adapter board. The LED indicates the status:
    - **Update started**: when flashing finishes, the program runs automatically — the LED lights up and then goes out as the cfg update begins
    - **Update succeeded**: the LED lights up again and stays on
    - **Update failed**: the LED blinks continuously
