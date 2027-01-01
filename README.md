@@ -82,7 +82,10 @@ If the official site changes and the link stops working, search for the download
 
 4. In area 3 of the image above, click the `...` button on the Object File 1 row to select the `GT911_Update_AXXXX.hex` firmware to flash, and adjust the software settings to match area 4.
 5. Click the Download button in area 5. When it finishes, you'll see a result like area 6: `succeed!`
-6. After flashing `GT911_Update_AXXXX.hex`, the controller automatically runs the program to update the cfg on the GT9110 chip of the touch adapter board. The sequence is: (1) when flashing finishes, the program runs automatically — the LED lights up and then goes out, and the cfg update begins; (2) if the cfg update succeeds, the LED lights up again and stays on; (3) if the cfg update fails, the LED blinks continuously.
+6. After flashing `GT911_Update_AXXXX.hex`, the controller automatically runs the program to update the cfg on the GT9110 chip of the touch adapter board. The LED indicates the status:
+   - **Update started**: when flashing finishes, the program runs automatically — the LED lights up and then goes out as the cfg update begins
+   - **Update succeeded**: the LED lights up again and stays on
+   - **Update failed**: the LED blinks continuously
 7. Once the GT9110 parameters have been updated successfully, disconnect the power and repeat from step 2 to flash the `HID_TP_GT_V100.hex` USB touchscreen main firmware. If your iPad has an accompanying EEPROM firmware file, click the `...` button on the Dataflash File row in area 3 to select the `.bin` EEPROM file. After that, it's ready to use.
 
 ---
