@@ -7,7 +7,12 @@
   - `touch-controller-ch554-by-wch/`: WCH's original official package
   - `HID_TP_GT_V100.hex`: universal CH554 touch controller main firmware, provided in this repository. Once the GT9110 configuration has been updated, flash this firmware to get a working USB touchscreen. All iPad models use this same firmware
 - `photos/`: images used in this project
-- `VERYYMMDD/`: build files for CH554 touch controller boards from different dates, with small differences in details and connectors. `YYMMDD` is the date — for example, `VER261202` refers to the board drawn on December 2, 2026. All `VERYYMMDD` boards so far are based on WCH's original official package and use the official precompiled `HID_TP_GT_V100.hex` firmware directly
+- `bom/`: parts list for the CH554 touch controller board
+- `easyeda-project/`: EasyEDA Pro source project
+- `gerber/`: zipped Gerber files, ready to send off for PCBs
+- `schematic-pdf/`: schematic PDF
+
+Version history is tracked with Git tags; the current release is `HW261202-V100` (board drawn on December 2, 2026, based on WCH's original official package and using the official precompiled `HID_TP_GT_V100.hex` firmware).
 
 ---
 
@@ -31,9 +36,9 @@ The touch adapter board only turns the touchscreen interface into I2C. To DIY a 
 
 ### Combining the touch controller with a touch adapter board
 
-The CH554 touch controller currently works with multiple iPad touch adapter boards. Model-specific GT9110 configuration update firmware (`GT911_Update_AXXXX.hex`) and EEPROM files live in the corresponding iPad model repository under `touch-adapter/VERXXXXXX/firmware/`. This repository provides the universal CH554 main firmware (`HID_TP_GT_V100.hex`), the cfg update source code, and the flashing procedure. Here's how to put them together:
+The CH554 touch controller currently works with multiple iPad touch adapter boards. Model-specific GT9110 configuration update firmware (`GT911_Update_AXXXX.hex`) and EEPROM files live in the corresponding iPad model repository under `touch-adapter/firmware/`. This repository provides the universal CH554 main firmware (`HID_TP_GT_V100.hex`), the cfg update source code, and the flashing procedure. Here's how to put them together:
 
-1. Pick the `VERYYMMDD` board that suits your connector, shape and thickness.
+1. Pick the board version (Git tag) that suits your connector, shape and thickness. The current release is `HW261202-V100`.
 2. Download the cfg update firmware from your iPad model repository, flash it to the controller, then connect the touch adapter board to update the cfg on its GT9110 chip. For example, for an iPad 3, take `GT911_Update_A1416.hex` from the iPad 3 / iPad 4 repository, flash it to the controller, and connect the touch adapter board to run the cfg update.
 3. Flash the USB touchscreen main firmware (`HID_TP_GT_V100.hex`) supported by the touch driver, along with the EEPROM file if your screen needs one (EEPROM is optional; some touchscreens don't need it).
 4. Connect the touch adapter board to the touch controller, then plug the controller into the mainboard's 4P USB socket (or a computer's USB port). Power on and it's ready.
@@ -42,16 +47,16 @@ Here are two examples from the iPad family — iPad 3 and iPad Air 2:
 
 **iPad 3 (A1416) touchscreen setup:**
 
-1. Choose a touch controller board compatible with iPad 3, such as the `VER261202` board in this repository. (Which controllers are compatible with iPad 3 is noted in the iPad 3 / iPad 4 repository.)
-2. Download `GT911_Update_A1416.hex` from `touch-adapter/VERXXXXXX/firmware/` in the iPad 3 / iPad 4 repository and flash it to the `VER261202` board to update the cfg on the iPad 3 touch adapter board's GT9110 chip.
-3. Flash `HID_TP_GT_V100.hex` and the iPad 3 EEPROM file to the `VER261202` board.
+1. Choose a touch controller board compatible with iPad 3, such as the current `HW261202-V100` board in this repository. (Which controllers are compatible with iPad 3 is noted in the iPad 3 / iPad 4 repository.)
+2. Download `GT911_Update_A1416.hex` from `touch-adapter/firmware/` in the iPad 3 / iPad 4 repository and flash it to the `HW261202-V100` board to update the cfg on the iPad 3 touch adapter board's GT9110 chip.
+3. Flash `HID_TP_GT_V100.hex` and the iPad 3 EEPROM file to the `HW261202-V100` board.
 4. Connect the touch adapter board to the touch controller, then plug the controller into the mainboard's 4P USB socket. Power on and it's ready.
 
 **iPad Air 2 (A1566) touchscreen setup:**
 
-1. Choose a touch controller board compatible with iPad Air 2, such as the `VER261202` board in this repository. (Which controllers are compatible with iPad Air 2 is noted in the iPad Air 2 repository.)
-2. Download `GT911_Update_A1566.hex` from `touch-adapter/VERXXXXXX/firmware/` in the iPad Air 2 repository and flash it to the `VER261202` board to update the cfg on the iPad Air 2 touch adapter board's GT9110 chip.
-3. Flash `HID_TP_GT_V100.hex` to the `VER261202` board. (Air 2 doesn't need an EEPROM file.)
+1. Choose a touch controller board compatible with iPad Air 2, such as the current `HW261202-V100` board in this repository. (Which controllers are compatible with iPad Air 2 is noted in the iPad Air 2 repository.)
+2. Download `GT911_Update_A1566.hex` from `touch-adapter/firmware/` in the iPad Air 2 repository and flash it to the `HW261202-V100` board to update the cfg on the iPad Air 2 touch adapter board's GT9110 chip.
+3. Flash `HID_TP_GT_V100.hex` to the `HW261202-V100` board. (Air 2 doesn't need an EEPROM file.)
 4. Connect the touch adapter board to the touch controller, then plug the controller into the mainboard's 4P USB socket. Power on and it's ready.
 
 > [!WARNING]
@@ -94,3 +99,11 @@ If the official site changes and the link stops working, search for the download
 1. The `touch-controller-ch554` controller is only one part of the whole monitor DIY. If you want to build an iPad monitor, start with the repository for your specific iPad model to see how the whole setup fits together. You'll also need the mainboard, LCD adapter, touch adapter, enclosure and accessories to assemble a touchscreen monitor.
 2. The `touch-controller-ch554-by-wch` package was created by WCH. I only redrew the PCB based on their reference schematic and use their official `HID_TP_GT_V100.hex` directly. Original package link: [https://www.wch.cn/bbs/thread-70716-1.html](https://www.wch.cn/bbs/thread-70716-1.html)
 3. There's also a `readme.doc` in `touch-controller-ch554-by-wch` describing how to use the CH554 touch controller, plus a host tool for flashing firmware and configuring parameters — both are in Chinese.
+
+## Versions
+
+Version history is tracked with Git tags. Select a tag to download that release's full file set.
+
+| Tag | Changes |
+|---|---|
+| `HW261202-V100` | First release (PCB `261202`, WCH official `HID_TP_GT_V100.hex` firmware) |
