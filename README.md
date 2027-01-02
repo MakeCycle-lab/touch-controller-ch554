@@ -101,6 +101,4 @@ If the official site changes and the link stops working, search for the download
 
 ## Versions
 
-Current version: `RELEASE-270102`. See [changelog](changelog/) for the full update history.
-
-The current board hardware version is `261202` (drawn on December 2, 2026, based on WCH's original official package and using the official precompiled `HID_TP_GT_V100.hex` firmware).
+See [changelog](changelog/) for the current version and update history.
